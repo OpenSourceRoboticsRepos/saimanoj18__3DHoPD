@@ -4,23 +4,23 @@ year: 2017
 repo: saimanoj18__3DHoPD
 url: https://github.com/saimanoj18/3DHoPD
 commit: 8debace
-paper: 3DHoPD: A Fast Low-Dimensional 3-D Descriptor
+paper: "3DHoPD: A Fast Low-Dimensional 3-D Descriptor"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/eval_3dhopd.cpp, docker/CMakeLists.txt, docker/run_demo.sh
 base_image: ubuntu:16.04
-gpu_required: no
-data: bundled (sample_data: Stanford bunny/buddha + 3 synthetic noisy scenes, Kinect scene005 + 3 models, 19 MB)
+gpu_required: "no"
+data: "bundled (sample_data: Stanford bunny/buddha + 3 synthetic noisy scenes, Kinect scene005 + 3 models, 19 MB)"
 demo: upstream 3DHoPD binaries under Xvfb (text output, viewer killed by timeout) + headless driver matching 6 bundled scene/model pairs with 3DHoPD vs PCL SHOT/FPFH, precision/recall vs index-derived GT, RANSAC pose error
 run_command: docker build --progress=plain -t osrr/saimanoj18__3dhopd:demo . && docker run --rm --name osrr_3dhopd osrr/saimanoj18__3dhopd:demo
 result: partial
-result_detail: upstream demos run (scene005/mario 362 RANSAC inliers; Buddha+90deg 491); Stanford synthetic: 3DHoPD precision 0.915/0.895/0.907 vs SHOT 0.854/0.512/0.792 vs FPFH 0.555/0.144/0.505, pose err <=0.5 deg/<1 mm; descriptor time 3.5-13 s CPU, about equal to SHOT (speed advantage not seen); [demo] RESULT: PASS (reviewer: partial because the paper's speed claim was not reproduced; matching precision was)
+result_detail: "upstream demos run (scene005/mario 362 RANSAC inliers; Buddha+90deg 491); Stanford synthetic: 3DHoPD precision 0.915/0.895/0.907 vs SHOT 0.854/0.512/0.792 vs FPFH 0.555/0.144/0.505, pose err <=0.5 deg/<1 mm; descriptor time 3.5-13 s CPU, about equal to SHOT (speed advantage not seen); [demo] RESULT: PASS (reviewer: partial because the paper's speed claim was not reproduced; matching precision was)"
 fixes: system PCL 1.7.2 from xenial instead of hard-coded /home/sai PCL_DIR (-DPCL_DIR); symlink missing /usr/lib/libvtkproj4.so; Xvfb+timeout for blocking PCLVisualizer loop; headless eval driver added in docker/
 image_size: 1.74 GB
 build_minutes: 27 (26 of them slow apt download of 306 MB)
 work_minutes: 75
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
