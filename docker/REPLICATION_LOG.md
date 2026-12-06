@@ -91,7 +91,8 @@ Total run 18 min (dominated by FPFH baseline).
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2017/repos/saimanoj18__3DHoPD
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/saimanoj18__3DHoPD.git
+cd saimanoj18__3DHoPD
 docker build --progress=plain -t osrr/saimanoj18__3dhopd:demo .
 docker run --rm --name osrr_3dhopd osrr/saimanoj18__3dhopd:demo
 # options: -e SKIP_UPSTREAM=1, -e TAU=0.01, -e UPSTREAM_TIMEOUT=30
